@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Revelación de Género · Thomas & Angely</title>
 
-    <!-- Vista previa para WhatsApp y redes sociales (Open Graph) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Revelación de Género · Thomas & Angely">
     <meta property="og:url" content="https://incandescent-chimera-33bc82.netlify.app/">
@@ -55,7 +54,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Canvas de polvo de hadas dorado */
         #fairy-dust {
             position: fixed;
             inset: 0;
@@ -65,7 +63,6 @@
             z-index: 50;
         }
 
-        /* Cortina de bienvenida (desbloquea audio en móviles) */
         #welcome-overlay {
             position: fixed;
             inset: 0;
@@ -79,19 +76,20 @@
             justify-content: center;
             padding: 28px;
             text-align: center;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
         }
 
         #welcome-overlay.hidden {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
+            display: none;
         }
 
         .welcome-card {
             max-width: 380px;
             width: 100%;
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(200, 162, 90, 0.4);
             border-radius: 26px;
@@ -161,7 +159,6 @@
             font-family: inherit;
         }
 
-        /* Contenedor principal optimizado para smartphone */
         .page-wrapper {
             max-width: 480px;
             margin: 0 auto;
@@ -178,7 +175,6 @@
             padding-bottom: 90px;
         }
 
-        /* Elementos decorativos flotantes (globos y stickers SVG) */
         .decor-layer {
             position: absolute;
             inset: 0;
@@ -213,7 +209,6 @@
             50% { transform: translateY(-8px) rotate(6deg); }
         }
 
-        /* Contenido sobre las decoraciones */
         .content {
             position: relative;
             z-index: 10;
@@ -221,7 +216,6 @@
             text-align: center;
         }
 
-        /* Encabezado Hero */
         .eyebrow {
             display: inline-block;
             font-size: 0.72rem;
@@ -263,7 +257,6 @@
             font-weight: 600;
         }
 
-        /* Marco editorial de la ecografía (recorte limpio de barra clínica superior) */
         .ultrasound-wrap {
             position: relative;
             max-width: 390px;
@@ -295,7 +288,6 @@
             filter: contrast(1.06) brightness(1.02);
         }
 
-        /* Viñeta sutil para integración editorial */
         .ultrasound-frame::after {
             content: "";
             position: absolute;
@@ -316,7 +308,6 @@
             color: var(--ink-soft);
         }
 
-        /* Mensaje Emotivo */
         .message-card {
             background: rgba(255, 255, 255, 0.84);
             backdrop-filter: blur(6px);
@@ -344,7 +335,6 @@
             font-weight: 600;
         }
 
-        /* Cuenta Regresiva */
         .section-title {
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.65rem;
@@ -395,7 +385,6 @@
             font-weight: 600;
         }
 
-        /* Tarjeta de Fecha, Hora y Lugar */
         .details-card {
             background: var(--ivory-card);
             border-radius: 22px;
@@ -468,7 +457,6 @@
             transform: scale(0.97);
         }
 
-        /* Dress Code & Cover (Team Niño vs Team Niña) */
         .teams-section {
             margin-bottom: 26px;
         }
@@ -548,7 +536,6 @@
             margin-bottom: 2px;
         }
 
-        /* Recomendaciones */
         .tips-card {
             background: var(--ivory-card);
             border-radius: 22px;
@@ -596,7 +583,6 @@
             color: var(--ink);
         }
 
-        /* Confirmación WhatsApp con selector de Team */
         .rsvp-card {
             background: linear-gradient(180deg, #FFFFFF 0%, #FAF5EC 100%);
             border: 1.5px solid rgba(200, 162, 90, 0.45);
@@ -676,7 +662,6 @@
             color: var(--ink-soft);
         }
 
-        /* Botón flotante de música */
         .music-pill {
             position: fixed;
             bottom: 18px;
@@ -739,15 +724,12 @@
 </head>
 <body>
 
-    <!-- Polvo de hadas dorado sutil -->
     <canvas id="fairy-dust"></canvas>
 
-    <!-- Audio local MP3 (Chiquita.mp3) -->
-    <audio id="bg-music" loop preload="auto">
+    <audio id="bg-music" loop preload="metadata">
         <source src="Chiquita.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- Cortina de bienvenida para activar música en smartphone -->
     <div id="welcome-overlay">
         <div class="welcome-card">
             <div style="margin-bottom: 14px;">
@@ -763,16 +745,15 @@
             <p class="welcome-sub">
                 Acompáñanos a descubrir el secreto más hermoso de nuestras vidas.
             </p>
-            <button class="btn-open" onclick="enterInvitation(true)">
+            <button type="button" id="btn-abrir-invitacion" class="btn-open">
                 <span>Abrir Invitación</span>
                 <span>✨</span>
             </button>
-            <button class="btn-silent" onclick="enterInvitation(false)">Ingresar sin sonido</button>
+            <button type="button" id="btn-ingresar-sin-sonido" class="btn-silent">Ingresar sin sonido</button>
         </div>
     </div>
 
-    <!-- Botón flotante de música -->
-    <button class="music-pill" id="music-btn" onclick="toggleMusic()" aria-label="Controlar música">
+    <button type="button" class="music-pill" id="music-btn" aria-label="Controlar música">
         <span class="music-icon" id="music-icon">▶</span>
         <span class="music-text">
             <span class="music-title">Chiquita · Camilo</span>
@@ -781,9 +762,7 @@
     </button>
 
     <main class="page-wrapper">
-        <!-- Capa de globos rosa viejo / azul polvo y stickers de bebé en SVG -->
         <div class="decor-layer" aria-hidden="true">
-            <!-- Globo Azul Polvo Izquierda -->
             <svg class="floating-item balloon-left-1" viewBox="0 0 80 120" fill="none">
                 <defs>
                     <radialGradient id="gBlue1" cx="35%" cy="30%" r="70%">
@@ -797,7 +776,6 @@
                 <path d="M40 83 Q34 98 42 115" stroke="#C8A25A" stroke-width="1.3" fill="none"/>
             </svg>
 
-            <!-- Globo Rosa Viejo Izquierda -->
             <svg class="floating-item balloon-left-2" viewBox="0 0 80 120" fill="none">
                 <defs>
                     <radialGradient id="gRose1" cx="35%" cy="30%" r="70%">
@@ -811,7 +789,6 @@
                 <path d="M40 81 Q45 96 38 115" stroke="#C8A25A" stroke-width="1.3" fill="none"/>
             </svg>
 
-            <!-- Globo Rosa Viejo Derecha -->
             <svg class="floating-item balloon-right-1" viewBox="0 0 80 120" fill="none">
                 <ellipse cx="40" cy="44" rx="28" ry="34" fill="url(#gRose1)"/>
                 <ellipse cx="30" cy="31" rx="6" ry="11" transform="rotate(-18 30 31)" fill="#FFFFFF" fill-opacity="0.32"/>
@@ -819,7 +796,6 @@
                 <path d="M40 83 Q46 98 38 115" stroke="#C8A25A" stroke-width="1.3" fill="none"/>
             </svg>
 
-            <!-- Globo Azul Polvo Derecha -->
             <svg class="floating-item balloon-right-2" viewBox="0 0 80 120" fill="none">
                 <ellipse cx="40" cy="44" rx="26" ry="32" fill="url(#gBlue1)"/>
                 <ellipse cx="31" cy="31" rx="5" ry="10" transform="rotate(-18 31 31)" fill="#FFFFFF" fill-opacity="0.32"/>
@@ -827,7 +803,6 @@
                 <path d="M40 81 Q34 97 41 115" stroke="#C8A25A" stroke-width="1.3" fill="none"/>
             </svg>
 
-            <!-- Sticker Chupo Rosa/Dorado -->
             <svg class="floating-item sticker-pacifier-1" viewBox="0 0 64 64" fill="none">
                 <circle cx="32" cy="44" r="10" stroke="#C8A25A" stroke-width="2.4"/>
                 <path d="M16 32C16 25 23 22 32 22C41 22 48 25 48 32C48 37 42 40 32 40C22 40 16 37 16 32Z" fill="#E7C2C9" stroke="#C8A25A" stroke-width="2"/>
@@ -835,7 +810,6 @@
                 <circle cx="32" cy="32" r="4.5" fill="#C98C97"/>
             </svg>
 
-            <!-- Sticker Piecitos Bebé -->
             <svg class="floating-item sticker-feet-1" viewBox="0 0 64 64" fill="none">
                 <path d="M23 36C27 36 29 41 28 46C27 51 23 54 20 53C17 52 16 48 17 44C18 40 19 36 23 36Z" fill="#7FA6C4" fill-opacity="0.45" stroke="#C8A25A" stroke-width="1.6"/>
                 <circle cx="17" cy="32" r="2" fill="#7FA6C4"/><circle cx="21.5" cy="30" r="1.9" fill="#7FA6C4"/><circle cx="26" cy="30.5" r="1.7" fill="#7FA6C4"/>
@@ -843,14 +817,12 @@
                 <circle cx="47" cy="22" r="2" fill="#C98C97"/><circle cx="42.5" cy="20" r="1.9" fill="#C98C97"/><circle cx="38" cy="20.5" r="1.7" fill="#C98C97"/>
             </svg>
 
-            <!-- Globo intermedio -->
             <svg class="floating-item sticker-balloon-mid" viewBox="0 0 80 120" fill="none">
                 <ellipse cx="40" cy="44" rx="25" ry="31" fill="url(#gBlue1)"/>
                 <polygon points="36,75 44,75 40,80" fill="#7FA6C4"/>
                 <path d="M40 80 Q34 95 41 114" stroke="#C8A25A" stroke-width="1.3"/>
             </svg>
 
-            <!-- Sticker Chupo Azul/Dorado -->
             <svg class="floating-item sticker-pacifier-2" viewBox="0 0 64 64" fill="none">
                 <circle cx="32" cy="44" r="10" stroke="#C8A25A" stroke-width="2.4"/>
                 <path d="M16 32C16 25 23 22 32 22C41 22 48 25 48 32C48 37 42 40 32 40C22 40 16 37 16 32Z" fill="#BFD7EA" stroke="#C8A25A" stroke-width="2"/>
@@ -858,7 +830,6 @@
                 <circle cx="32" cy="32" r="4.5" fill="#7FA6C4"/>
             </svg>
 
-            <!-- Sticker Piecitos Inferior -->
             <svg class="floating-item sticker-feet-2" viewBox="0 0 64 64" fill="none">
                 <path d="M23 36C27 36 29 41 28 46C27 51 23 54 20 53C17 52 16 48 17 44C18 40 19 36 23 36Z" fill="#C98C97" fill-opacity="0.45" stroke="#C8A25A" stroke-width="1.6"/>
                 <circle cx="17" cy="32" r="2" fill="#C98C97"/><circle cx="21.5" cy="30" r="1.9" fill="#C98C97"/><circle cx="26" cy="30.5" r="1.7" fill="#C98C97"/>
@@ -868,7 +839,6 @@
         </div>
 
         <div class="content">
-            <!-- Encabezado -->
             <span class="eyebrow">Revelación de Género</span>
             <h1>
                 <span class="dual-word-boy">¿Niño</span>
@@ -877,7 +847,6 @@
             </h1>
             <p class="hosts-line">Invitan con todo su amor <strong>Thomas &amp; Angely</strong></p>
 
-            <!-- Ecografía con encuadre editorial (busca Eco.jpeg, Eco.jpg o Eco.png) -->
             <div class="ultrasound-wrap">
                 <div class="ultrasound-frame">
                     <img
@@ -894,7 +863,6 @@
                 </div>
             </div>
 
-            <!-- Mensaje Emotivo -->
             <section class="message-card">
                 <p class="message-quote">
                     “Hay milagros que se sienten en el alma mucho antes de poder abrazarlos. Hoy nuestros corazones laten más fuerte que nunca esperando la llegada de este nuevo amor que viene a iluminar nuestra familia. Queremos que seas testigo del instante mágico en que descubriremos si nuestro mundo se pinta de azul o de rosa.”
@@ -902,7 +870,6 @@
                 <div class="message-sign">— Thomas &amp; Angely —</div>
             </section>
 
-            <!-- Cuenta Regresiva (2:00 PM) -->
             <section class="countdown-section">
                 <h2 class="section-title">Falta muy poco</h2>
                 <p class="section-sub">Para encontrarnos y descubrir esta gran sorpresa</p>
@@ -926,7 +893,6 @@
                 </div>
             </section>
 
-            <!-- Fecha, Hora y Ubicación -->
             <section class="details-card">
                 <h2 class="section-title" style="margin-bottom: 10px;">Detalles del Encuentro</h2>
 
@@ -960,13 +926,11 @@
                 </div>
             </section>
 
-            <!-- Código de vestimenta y Cover -->
             <section class="teams-section">
                 <h2 class="section-title">¿Cuál es tu apuesta?</h2>
                 <p class="section-sub">Elige tu equipo para venir vestido y traer tu cover</p>
 
                 <div class="teams-grid">
-                    <!-- Team Niño -->
                     <div class="team-card team-boy">
                         <span class="team-badge">Team Azul</span>
                         <div class="team-title">¿Es Niño?</div>
@@ -977,7 +941,6 @@
                         </div>
                     </div>
 
-                    <!-- Team Niña -->
                     <div class="team-card team-girl">
                         <span class="team-badge">Team Rosa</span>
                         <div class="team-title">¿Es Niña?</div>
@@ -990,7 +953,6 @@
                 </div>
             </section>
 
-            <!-- Recomendaciones -->
             <section class="tips-card">
                 <h2 class="section-title">Recomendaciones</h2>
 
@@ -1009,16 +971,15 @@
                 </div>
             </section>
 
-            <!-- Confirmación WhatsApp -->
             <section class="rsvp-card">
                 <h2 class="section-title">Confirma tu asistencia</h2>
                 <p class="vote-label">Opcional: selecciona tu equipo antes de confirmar</p>
 
                 <div class="vote-buttons">
-                    <button type="button" class="vote-btn" id="btn-vote-boy" onclick="selectTeam('boy')">
+                    <button type="button" class="vote-btn" id="btn-vote-boy">
                         💙 Voy Team Niño
                     </button>
-                    <button type="button" class="vote-btn" id="btn-vote-girl" onclick="selectTeam('girl')">
+                    <button type="button" class="vote-btn" id="btn-vote-girl">
                         🩷 Voy Team Niña
                     </button>
                 </div>
@@ -1036,167 +997,197 @@
     </main>
 
     <script>
-        /* =========================================
-           1. RESPALDO AUTOMÁTICO DE EXTENSIÓN DE FOTO
-           ========================================= */
-        (function setupImageFallback() {
-            const img = document.getElementById("eco-img");
-            const candidates = ["Eco.jpg", "Eco.png", "eco.jpeg", "eco.jpg"];
-            let idx = 0;
+        (function () {
+            const overlay = document.getElementById("welcome-overlay");
+            const btnOpen = document.getElementById("btn-abrir-invitacion");
+            const btnSilent = document.getElementById("btn-ingresar-sin-sonido");
+            const musicBtn = document.getElementById("music-btn");
+            const musicIcon = document.getElementById("music-icon");
+            const musicStatus = document.getElementById("music-status");
+            const audio = document.getElementById("bg-music");
 
-            img.addEventListener("error", function () {
-                if (idx < candidates.length) {
-                    img.src = candidates[idx++];
+            function setMusicUI(playing) {
+                if (!musicBtn || !musicIcon || !musicStatus) return;
+                musicBtn.classList.toggle("playing", playing);
+                musicIcon.textContent = playing ? "❚❚" : "▶";
+                musicStatus.textContent = playing ? "Sonando ahora" : "Pausado";
+            }
+
+            function tryPlayAudio() {
+                if (!audio) return;
+                try {
+                    audio.volume = 0.75;
+                    const p = audio.play();
+                    if (p && typeof p.then === "function") {
+                        p.then(function () {
+                            setMusicUI(true);
+                        }).catch(function () {
+                            setMusicUI(false);
+                        });
+                    }
+                } catch (e) {
+                    setMusicUI(false);
                 }
-            });
-        })();
-
-        /* =========================================
-           2. CUENTA REGRESIVA (6 Dic 2026 - 2:00 PM)
-           ========================================= */
-        const eventDate = new Date("2026-12-06T14:00:00-05:00").getTime();
-
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = eventDate - now;
-
-            if (distance <= 0) {
-                document.getElementById("countdown-grid").innerHTML =
-                    "<div style='grid-column: 1 / -1; padding: 16px; background: #fff; border-radius: 16px; border: 1px solid #C8A25A; font-family: Cormorant Garamond, serif; font-size: 1.5rem; font-weight: 600;'>¡Hoy es el gran día! ✨</div>";
-                return;
             }
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById("days").textContent = String(days).padStart(2, "0");
-            document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-            document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-            document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-        }
-
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        /* =========================================
-           3. WHATSAPP RSVP DINÁMICO (+57 310 2015434)
-           ========================================= */
-        const whatsappNumber = "573102015434";
-        let selectedTeam = null;
-
-        function updateWhatsAppLink() {
-            let message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género este domingo 6 de diciembre a las 2:00 PM. ¡Qué alegría compartir este momento con ustedes! ✨";
-
-            if (selectedTeam === "boy") {
-                message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género el 6 de diciembre a las 2:00 PM. Voy #TeamNiño con prenda azul y mis pañitos. 💙✨";
-            } else if (selectedTeam === "girl") {
-                message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género el 6 de diciembre a las 2:00 PM. Voy #TeamNiña con prenda rosada y mis pañales. 🩷✨";
+            function openInvitation(withSound) {
+                if (overlay) {
+                    overlay.classList.add("hidden");
+                    overlay.style.display = "none";
+                }
+                if (withSound) {
+                    tryPlayAudio();
+                }
             }
 
-            document.getElementById("whatsapp-link").href =
-                `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-        }
+            if (btnOpen) {
+                btnOpen.addEventListener("click", function () {
+                    openInvitation(true);
+                });
+            }
 
-        function selectTeam(team) {
-            selectedTeam = selectedTeam === team ? null : team;
-            document.getElementById("btn-vote-boy").classList.toggle("active-boy", selectedTeam === "boy");
-            document.getElementById("btn-vote-girl").classList.toggle("active-girl", selectedTeam === "girl");
+            if (btnSilent) {
+                btnSilent.addEventListener("click", function () {
+                    openInvitation(false);
+                });
+            }
+
+            if (musicBtn && audio) {
+                musicBtn.addEventListener("click", function () {
+                    if (audio.paused) {
+                        tryPlayAudio();
+                    } else {
+                        audio.pause();
+                        setMusicUI(false);
+                    }
+                });
+            }
+
+            const img = document.getElementById("eco-img");
+            if (img) {
+                const candidates = ["Eco.jpg", "Eco.png", "eco.jpeg", "eco.jpg"];
+                let idx = 0;
+                img.addEventListener("error", function () {
+                    if (idx < candidates.length) {
+                        img.src = candidates[idx++];
+                    }
+                });
+            }
+
+            const eventDate = new Date("2026-12-06T14:00:00-05:00").getTime();
+            function updateCountdown() {
+                const grid = document.getElementById("countdown-grid");
+                if (!grid) return;
+                const now = Date.now();
+                const distance = eventDate - now;
+
+                if (distance <= 0) {
+                    grid.innerHTML = "<div style='grid-column: 1 / -1; padding: 16px; background: #fff; border-radius: 16px; border: 1px solid #C8A25A; font-family: Cormorant Garamond, serif; font-size: 1.5rem; font-weight: 600;'>¡Hoy es el gran día! ✨</div>";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").textContent = String(days).padStart(2, "0");
+                document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+                document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+                document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            const whatsappNumber = "573102015434";
+            let selectedTeam = null;
+            const waLink = document.getElementById("whatsapp-link");
+            const btnVoteBoy = document.getElementById("btn-vote-boy");
+            const btnVoteGirl = document.getElementById("btn-vote-girl");
+
+            function updateWhatsAppLink() {
+                if (!waLink) return;
+                let message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género este domingo 6 de diciembre a las 2:00 PM. ¡Qué alegría compartir este momento con ustedes! ✨";
+                if (selectedTeam === "boy") {
+                    message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género el 6 de diciembre a las 2:00 PM. Voy #TeamNiño con prenda azul y mis pañitos. 💙✨";
+                } else if (selectedTeam === "girl") {
+                    message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género el 6 de diciembre a las 2:00 PM. Voy #TeamNiña con prenda rosada y mis pañales. 🩷✨";
+                }
+                waLink.href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+            }
+
+            function selectTeam(team) {
+                selectedTeam = selectedTeam === team ? null : team;
+                if (btnVoteBoy) btnVoteBoy.classList.toggle("active-boy", selectedTeam === "boy");
+                if (btnVoteGirl) btnVoteGirl.classList.toggle("active-girl", selectedTeam === "girl");
+                updateWhatsAppLink();
+            }
+
+            if (btnVoteBoy) btnVoteBoy.addEventListener("click", function () { selectTeam("boy"); });
+            if (btnVoteGirl) btnVoteGirl.addEventListener("click", function () { selectTeam("girl"); });
             updateWhatsAppLink();
-        }
 
-        updateWhatsAppLink();
-
-        /* =========================================
-           4. AUDIO DE FONDO NATIVO (Chiquita.mp3)
-           ========================================= */
-        const audio = document.getElementById("bg-music");
-        audio.volume = 0.75;
-
-        function setMusicUI(playing) {
-            const btn = document.getElementById("music-btn");
-            const icon = document.getElementById("music-icon");
-            const status = document.getElementById("music-status");
-
-            btn.classList.toggle("playing", playing);
-            icon.textContent = playing ? "❚❚" : "▶";
-            status.textContent = playing ? "Sonando ahora" : "Pausado";
-        }
-
-        function playAudioSafe() {
-            const playPromise = audio.play();
-            if (playPromise !== undefined) {
-                playPromise
-                    .then(() => setMusicUI(true))
-                    .catch(() => setMusicUI(false));
-            }
-        }
-
-        function enterInvitation(withSound) {
-            document.getElementById("welcome-overlay").classList.add("hidden");
-            if (withSound) {
-                playAudioSafe();
-            }
-        }
-
-        function toggleMusic() {
-            if (audio.paused) {
-                playAudioSafe();
-            } else {
-                audio.pause();
-                setMusicUI(false);
-            }
-        }
-
-        /* =========================================
-           5. POLVO DE HADAS DORADO (Canvas 60fps)
-           ========================================= */
-        (function initFairyDust() {
             const canvas = document.getElementById("fairy-dust");
-            const ctx = canvas.getContext("2d");
-            let width, height, particles = [];
-            const PARTICLE_COUNT = 38;
+            if (canvas && canvas.getContext) {
+                const ctx = canvas.getContext("2d");
+                let width = window.innerWidth;
+                let height = window.innerHeight;
+                const PARTICLE_COUNT = 38;
+                let particles = [];
 
-            function resize() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = width * dpr;
-                canvas.height = height * dpr;
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                function resize() {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    canvas.width = width * dpr;
+                    canvas.height = height * dpr;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+
+                function createParticle(randomY) {
+                    return {
+                        x: Math.random() * width,
+                        y: randomY ? Math.random() * height : height + 10,
+                        radius: Math.random() * 1.9 + 0.7,
+                        speedY: Math.random() * 0.35 + 0.14,
+                        drift: Math.random() * 0.4 - 0.2,
+                        phase: Math.random() * Math.PI * 2,
+                        twinkleSpeed: Math.random() * 0.025 + 0.01,
+                        color: Math.random() > 0.4 ? "214, 177, 102" : "242, 220, 166"
+                    };
+                }
+
+                resize();
+                for (let i = 0; i < PARTICLE_COUNT; i++) {
+                    particles.push(createParticle(true));
+                }
+                window.addEventListener("resize", resize);
+
+                function animate() {
+                    ctx.clearRect(0, 0, width, height);
+                    for (let i = 0; i < particles.length; i++) {
+                        const p = particles[i];
+                        p.y -= p.speedY;
+                        p.phase += p.twinkleSpeed;
+                        p.x += Math.sin(p.phase) * 0.22 + p.drift * 0.15;
+                        const alpha = 0.14 + (Math.sin(p.phase) + 1) * 0.24;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fillStyle = "rgba(" + p.color + ", " + alpha.toFixed(2) + ")";
+                        ctx.shadowBlur = 6;
+                        ctx.shadowColor = "rgba(214, 177, 102, 0.55)";
+                        ctx.fill();
+
+                        if (p.y < -10) {
+                            particles[i] = createParticle(false);
+                        }
+                    }
+                    requestAnimationFrame(animate);
+                }
+                requestAnimationFrame(animate);
             }
-
-            function createParticle(randomY) {
-                return {
-                    x: Math.random() * width,
-                    y: randomY ? Math.random() * height : height + 10,
-                    radius: Math.random() * 1.9 + 0.7,
-                    speedY: Math.random() * 0.35 + 0.14,
-                    drift: Math.random() * 0.4 - 0.2,
-                    phase: Math.random() * Math.PI * 2,
-                    twinkleSpeed: Math.random() * 0.025 + 0.01,
-                    color: Math.random() > 0.4 ? "214, 177, 102" : "242, 220, 166"
-                };
-            }
-
-            resize();
-            for (let i = 0; i < PARTICLE_COUNT; i++) {
-                particles.push(createParticle(true));
-            }
-            window.addEventListener("resize", resize);
-
-            function animate() {
-                ctx.clearRect(0, 0, width, height);
-                for (let p of particles) {
-                    p.y -= p.speedY;
-                    p.phase += p.twinkleSpeed;
-                    p.x += Math.sin(p.phase) * 0.22 + p.drift * 0.15;
-
-                    const alpha = 0.14 + (Math.sin(p.phase) + 1) * 0.24;
-
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${p.color}, ${alpha.toFixed(2)})`;
-                    ctx.shadowBlur = 6;
-                    ctx.shadowColor = "rgba(
+        })();
+    </script>
+</body>
+</html>
