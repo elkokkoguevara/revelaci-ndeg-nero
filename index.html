@@ -4,20 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Revelación de Género · Thomas & Angely</title>
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Revelación de Género · Thomas & Angely">
-    <meta property="og:url" content="https://incandescent-chimera-33bc82.netlify.app/">
-    <meta property="og:title" content="Revelación de Género · Thomas & Angely">
-    <meta property="og:description" content="Domingo 6 de diciembre · 2:00 PM. Abre tu invitación, elige tu equipo y confirma tu asistencia.">
-    <meta property="og:image" content="https://incandescent-chimera-33bc82.netlify.app/portada.jpg">
-    <meta property="og:image:secure_url" content="https://incandescent-chimera-33bc82.netlify.app/portada.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Revelación de Género · Thomas & Angely">
-    <meta name="twitter:description" content="Domingo 6 de diciembre · 2:00 PM. Abre tu invitación, elige tu equipo y confirma tu asistencia.">
-    <meta name="twitter:image" content="https://incandescent-chimera-33bc82.netlify.app/portada.jpg">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -76,20 +62,19 @@
             justify-content: center;
             padding: 28px;
             text-align: center;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
         }
 
         #welcome-overlay.hidden {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            display: none;
         }
 
         .welcome-card {
             max-width: 380px;
             width: 100%;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(200, 162, 90, 0.4);
             border-radius: 26px;
@@ -726,7 +711,7 @@
 
     <canvas id="fairy-dust"></canvas>
 
-    <audio id="bg-music" loop preload="metadata">
+    <audio id="bg-music" loop preload="auto">
         <source src="Chiquita.mp3" type="audio/mpeg">
     </audio>
 
@@ -745,15 +730,15 @@
             <p class="welcome-sub">
                 Acompáñanos a descubrir el secreto más hermoso de nuestras vidas.
             </p>
-            <button type="button" id="btn-abrir-invitacion" class="btn-open">
+            <button class="btn-open" onclick="enterInvitation(true)">
                 <span>Abrir Invitación</span>
                 <span>✨</span>
             </button>
-            <button type="button" id="btn-ingresar-sin-sonido" class="btn-silent">Ingresar sin sonido</button>
+            <button class="btn-silent" onclick="enterInvitation(false)">Ingresar sin sonido</button>
         </div>
     </div>
 
-    <button type="button" class="music-pill" id="music-btn" aria-label="Controlar música">
+    <button class="music-pill" id="music-btn" onclick="toggleMusic()" aria-label="Controlar música">
         <span class="music-icon" id="music-icon">▶</span>
         <span class="music-text">
             <span class="music-title">Chiquita · Camilo</span>
@@ -976,10 +961,10 @@
                 <p class="vote-label">Opcional: selecciona tu equipo antes de confirmar</p>
 
                 <div class="vote-buttons">
-                    <button type="button" class="vote-btn" id="btn-vote-boy">
+                    <button type="button" class="vote-btn" id="btn-vote-boy" onclick="selectTeam('boy')">
                         💙 Voy Team Niño
                     </button>
-                    <button type="button" class="vote-btn" id="btn-vote-girl">
+                    <button type="button" class="vote-btn" id="btn-vote-girl" onclick="selectTeam('girl')">
                         🩷 Voy Team Niña
                     </button>
                 </div>
@@ -997,196 +982,165 @@
     </main>
 
     <script>
-        (function () {
-            const overlay = document.getElementById("welcome-overlay");
-            const btnOpen = document.getElementById("btn-abrir-invitacion");
-            const btnSilent = document.getElementById("btn-ingresar-sin-sonido");
-            const musicBtn = document.getElementById("music-btn");
-            const musicIcon = document.getElementById("music-icon");
-            const musicStatus = document.getElementById("music-status");
-            const audio = document.getElementById("bg-music");
-
-            function setMusicUI(playing) {
-                if (!musicBtn || !musicIcon || !musicStatus) return;
-                musicBtn.classList.toggle("playing", playing);
-                musicIcon.textContent = playing ? "❚❚" : "▶";
-                musicStatus.textContent = playing ? "Sonando ahora" : "Pausado";
-            }
-
-            function tryPlayAudio() {
-                if (!audio) return;
-                try {
-                    audio.volume = 0.75;
-                    const p = audio.play();
-                    if (p && typeof p.then === "function") {
-                        p.then(function () {
-                            setMusicUI(true);
-                        }).catch(function () {
-                            setMusicUI(false);
-                        });
-                    }
-                } catch (e) {
-                    setMusicUI(false);
-                }
-            }
-
-            function openInvitation(withSound) {
-                if (overlay) {
-                    overlay.classList.add("hidden");
-                    overlay.style.display = "none";
-                }
-                if (withSound) {
-                    tryPlayAudio();
-                }
-            }
-
-            if (btnOpen) {
-                btnOpen.addEventListener("click", function () {
-                    openInvitation(true);
-                });
-            }
-
-            if (btnSilent) {
-                btnSilent.addEventListener("click", function () {
-                    openInvitation(false);
-                });
-            }
-
-            if (musicBtn && audio) {
-                musicBtn.addEventListener("click", function () {
-                    if (audio.paused) {
-                        tryPlayAudio();
-                    } else {
-                        audio.pause();
-                        setMusicUI(false);
-                    }
-                });
-            }
-
+        (function setupImageFallback() {
             const img = document.getElementById("eco-img");
-            if (img) {
-                const candidates = ["Eco.jpg", "Eco.png", "eco.jpeg", "eco.jpg"];
-                let idx = 0;
-                img.addEventListener("error", function () {
-                    if (idx < candidates.length) {
-                        img.src = candidates[idx++];
-                    }
-                });
-            }
+            const candidates = ["Eco.jpg", "Eco.png", "eco.jpeg", "eco.jpg"];
+            let idx = 0;
 
-            const eventDate = new Date("2026-12-06T14:00:00-05:00").getTime();
-            function updateCountdown() {
-                const grid = document.getElementById("countdown-grid");
-                if (!grid) return;
-                const now = Date.now();
-                const distance = eventDate - now;
-
-                if (distance <= 0) {
-                    grid.innerHTML = "<div style='grid-column: 1 / -1; padding: 16px; background: #fff; border-radius: 16px; border: 1px solid #C8A25A; font-family: Cormorant Garamond, serif; font-size: 1.5rem; font-weight: 600;'>¡Hoy es el gran día! ✨</div>";
-                    return;
+            img.addEventListener("error", function () {
+                if (idx < candidates.length) {
+                    img.src = candidates[idx++];
                 }
+            });
+        })();
 
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        const eventDate = new Date("2026-12-06T14:00:00-05:00").getTime();
 
-                document.getElementById("days").textContent = String(days).padStart(2, "0");
-                document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-                document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-                document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-            }
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
 
-            const whatsappNumber = "573102015434";
-            let selectedTeam = null;
-            const waLink = document.getElementById("whatsapp-link");
-            const btnVoteBoy = document.getElementById("btn-vote-boy");
-            const btnVoteGirl = document.getElementById("btn-vote-girl");
-
-            function updateWhatsAppLink() {
-                if (!waLink) return;
-                let message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género este domingo 6 de diciembre a las 2:00 PM. ¡Qué alegría compartir este momento con ustedes! ✨";
-                if (selectedTeam === "boy") {
-                    message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género el 6 de diciembre a las 2:00 PM. Voy #TeamNiño con prenda azul y mis pañitos. 💙✨";
-                } else if (selectedTeam === "girl") {
-                    message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género el 6 de diciembre a las 2:00 PM. Voy #TeamNiña con prenda rosada y mis pañales. 🩷✨";
-                }
-                waLink.href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+            if (distance <= 0) {
+                document.getElementById("countdown-grid").innerHTML =
+                    "<div style='grid-column: 1 / -1; padding: 16px; background: #fff; border-radius: 16px; border: 1px solid #C8A25A; font-family: Cormorant Garamond, serif; font-size: 1.5rem; font-weight: 600;'>¡Hoy es el gran día! ✨</div>";
+                return;
             }
 
-            function selectTeam(team) {
-                selectedTeam = selectedTeam === team ? null : team;
-                if (btnVoteBoy) btnVoteBoy.classList.toggle("active-boy", selectedTeam === "boy");
-                if (btnVoteGirl) btnVoteGirl.classList.toggle("active-girl", selectedTeam === "girl");
-                updateWhatsAppLink();
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = String(days).padStart(2, "0");
+            document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        const whatsappNumber = "573102015434";
+        let selectedTeam = null;
+
+        function updateWhatsAppLink() {
+            let message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género este domingo 6 de diciembre a las 2:00 PM. ¡Qué alegría compartir este momento con ustedes! ✨";
+
+            if (selectedTeam === "boy") {
+                message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género el 6 de diciembre a las 2:00 PM. Voy #TeamNiño con prenda azul y mis pañitos. 💙✨";
+            } else if (selectedTeam === "girl") {
+                message = "¡Hola Thomas y Angely! Confirmo mi asistencia a la revelación de género el 6 de diciembre a las 2:00 PM. Voy #TeamNiña con prenda rosada y mis pañales. 🩷✨";
             }
 
-            if (btnVoteBoy) btnVoteBoy.addEventListener("click", function () { selectTeam("boy"); });
-            if (btnVoteGirl) btnVoteGirl.addEventListener("click", function () { selectTeam("girl"); });
+            document.getElementById("whatsapp-link").href =
+                `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        }
+
+        function selectTeam(team) {
+            selectedTeam = selectedTeam === team ? null : team;
+            document.getElementById("btn-vote-boy").classList.toggle("active-boy", selectedTeam === "boy");
+            document.getElementById("btn-vote-girl").classList.toggle("active-girl", selectedTeam === "girl");
             updateWhatsAppLink();
+        }
 
+        updateWhatsAppLink();
+
+        const audio = document.getElementById("bg-music");
+        audio.volume = 0.75;
+
+        function setMusicUI(playing) {
+            const btn = document.getElementById("music-btn");
+            const icon = document.getElementById("music-icon");
+            const status = document.getElementById("music-status");
+
+            btn.classList.toggle("playing", playing);
+            icon.textContent = playing ? "❚❚" : "▶";
+            status.textContent = playing ? "Sonando ahora" : "Pausado";
+        }
+
+        function playAudioSafe() {
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise
+                    .then(() => setMusicUI(true))
+                    .catch(() => setMusicUI(false));
+            }
+        }
+
+        function enterInvitation(withSound) {
+            document.getElementById("welcome-overlay").classList.add("hidden");
+            if (withSound) {
+                playAudioSafe();
+            }
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                playAudioSafe();
+            } else {
+                audio.pause();
+                setMusicUI(false);
+            }
+        }
+
+        (function initFairyDust() {
             const canvas = document.getElementById("fairy-dust");
-            if (canvas && canvas.getContext) {
-                const ctx = canvas.getContext("2d");
-                let width = window.innerWidth;
-                let height = window.innerHeight;
-                const PARTICLE_COUNT = 38;
-                let particles = [];
+            const ctx = canvas.getContext("2d");
+            let width, height, particles = [];
+            const PARTICLE_COUNT = 38;
 
-                function resize() {
-                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                    width = window.innerWidth;
-                    height = window.innerHeight;
-                    canvas.width = width * dpr;
-                    canvas.height = height * dpr;
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                }
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
 
-                function createParticle(randomY) {
-                    return {
-                        x: Math.random() * width,
-                        y: randomY ? Math.random() * height : height + 10,
-                        radius: Math.random() * 1.9 + 0.7,
-                        speedY: Math.random() * 0.35 + 0.14,
-                        drift: Math.random() * 0.4 - 0.2,
-                        phase: Math.random() * Math.PI * 2,
-                        twinkleSpeed: Math.random() * 0.025 + 0.01,
-                        color: Math.random() > 0.4 ? "214, 177, 102" : "242, 220, 166"
-                    };
-                }
+            function createParticle(randomY) {
+                return {
+                    x: Math.random() * width,
+                    y: randomY ? Math.random() * height : height + 10,
+                    radius: Math.random() * 1.9 + 0.7,
+                    speedY: Math.random() * 0.35 + 0.14,
+                    drift: Math.random() * 0.4 - 0.2,
+                    phase: Math.random() * Math.PI * 2,
+                    twinkleSpeed: Math.random() * 0.025 + 0.01,
+                    color: Math.random() > 0.4 ? "214, 177, 102" : "242, 220, 166"
+                };
+            }
 
-                resize();
-                for (let i = 0; i < PARTICLE_COUNT; i++) {
-                    particles.push(createParticle(true));
-                }
-                window.addEventListener("resize", resize);
+            resize();
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push(createParticle(true));
+            }
+            window.addEventListener("resize", resize);
 
-                function animate() {
-                    ctx.clearRect(0, 0, width, height);
-                    for (let i = 0; i < particles.length; i++) {
-                        const p = particles[i];
-                        p.y -= p.speedY;
-                        p.phase += p.twinkleSpeed;
-                        p.x += Math.sin(p.phase) * 0.22 + p.drift * 0.15;
-                        const alpha = 0.14 + (Math.sin(p.phase) + 1) * 0.24;
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                for (let p of particles) {
+                    p.y -= p.speedY;
+                    p.phase += p.twinkleSpeed;
+                    p.x += Math.sin(p.phase) * 0.22 + p.drift * 0.15;
 
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                        ctx.fillStyle = "rgba(" + p.color + ", " + alpha.toFixed(2) + ")";
-                        ctx.shadowBlur = 6;
-                        ctx.shadowColor = "rgba(214, 177, 102, 0.55)";
-                        ctx.fill();
+                    const alpha = 0.14 + (Math.sin(p.phase) + 1) * 0.24;
 
-                        if (p.y < -10) {
-                            particles[i] = createParticle(false);
-                        }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${p.color}, ${alpha.toFixed(2)})`;
+                    ctx.shadowBlur = 6;
+                    ctx.shadowColor = "rgba(214, 177, 102, 0.55)";
+                    ctx.fill();
+
+                    if (p.y < -10) {
+                        Object.assign(p, createParticle(false));
                     }
-                    requestAnimationFrame(animate);
                 }
                 requestAnimationFrame(animate);
             }
+
+            animate();
         })();
     </script>
 </body>
